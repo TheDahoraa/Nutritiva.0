@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-gray-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutritiva</title>
+<script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        undefined: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        forestgreen: {
+                            50: '#e6f7e6',
+                            100: '#c1eac1',
+                            200: '#98dd98',
+                            300: '#6fd06f',
+                            400: '#4fc64f',
+                            500: '#2fbc2f',
+                            600: '#2ab62a',
+                            700: '#23ad23',
+                            800: '#1da51d',
+                            900: '#0a5c0a',
+                        },
+lightgreen: {
+                            50: '#f0fff4',
+                            100: '#e8f8e8',
+                            200: '#d1f1d1',
+                            300: '#b9e9b9',
+                            400: '#a2e2a2',
+                            500: '#8bdb8b',
+                            600: '#73d373',
+                            700: '#5ccc5c',
+                            800: '#44c444',
+                            900: '#2dbd2d',
+                        }
+}
+                }
+            }
+        }
+</script>
+    <style>
+        [x-cloak] { display: none !important; }
+        .sidebar:hover .sidebar-text {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .grid-stack {
+            transition: all 0.3s;
+        }
+    </style>
+</head>
+<body class="h-full" x-data="{ mobileMenuOpen: false, darkMode: false }" x-init="darkMode = JSON.parse(localStorage.getItem('darkMode')) || false; $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))" :class="{ 'dark': darkMode }">
+<div class="dark:bg-gray-900/80 dark:text-gray-100 min-h-screen bg-contain bg-center bg-no-repeat bg-fixed" style="background-image: url('http://static.photos/nature/1200x630/42'); background-color: #0a5c0a">
+<!-- Mobile sidebar -->
+        <div class="lg:hidden fixed inset-0 z-40" x-show="mobileMenuOpen" @click="mobileMenuOpen = false">
+            <div class="fixed inset-0 bg-gray-600 bg-opacity-75">
+                        </div>
+                        <style>
+                            #searchResults {
+                                position: absolute;
+                                width: calc(100% - 48px);
+                                max-height: 300px;
+                                overflow-y: auto;
+                                z-index: 10;
+                            }
+                        </style>
+</div>
+
+        <!-- Sidebar -->
+        <div class="hidden lg:flex lg:flex-shrink-0">
+            <div class="flex flex-col w-64 border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+                <div class="flex items-center h-16 flex-shrink-0 px-4 bg-undefined-600 dark:bg-undefined-800">
+                    <div class="flex items-center">
+                        <i data-feather="package" class="h-8 w-8 text-white"></i>
+                            <span class="ml-2 text-xl font-bold text-white"><strong>Nutritiva</strong></span>
+</div>
+                </div>
+                <div class="flex-1 flex flex-col overflow-y-auto">
+                    <nav class="flex-1 px-2 py-4 space-y-1">
+                        <a href="#" class="flex items-center px-2 py-2 text-sm font-medium rounded-md bg-undefined-100 dark:bg-undefined-900 text-undefined-700 dark:text-undefined-200 group">
+                            <i data-feather="home" class="mr-3 flex-shrink-0 h-5 w-5"></i>
+                            Painel
+</a>
+                        <a href="#" class="flex items-center px-2 py-2 text-sm font-medium rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white group">
+                            <i data-feather="package" class="mr-3 flex-shrink-0 h-5 w-5"></i>
+                            Produtos
+</a>
+                        <a href="#" class="flex items-center px-2 py-2 text-sm font-medium rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white group">
+                            <i data-feather="truck" class="mr-3 flex-shrink-0 h-5 w-5"></i>
+                            Fornecedores
+</a>
+                        <a href="#" class="flex items-center px-2 py-2 text-sm font-medium rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white group">
+                            <i data-feather="arrow-down-circle" class="mr-3 flex-shrink-0 h-5 w-5"></i>
+                            Compras
+</a>
+                        <a href="#" class="flex items-center px-2 py-2 text-sm font-medium rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white group">
+                            <i data-feather="arrow-up-circle" class="mr-3 flex-shrink-0 h-5 w-5"></i>
+                            Vendas
+</a>
+                        <a href="#" class="flex items-center px-2 py-2 text-sm font-medium rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white group">
+                            <i data-feather="file-text" class="mr-3 flex-shrink-0 h-5 w-5"></i>
+                            Relatórios
+</a>
+                        <a href="#" class="flex items-center px-2 py-2 text-sm font-medium rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white group">
+                            <i data-feather="users" class="mr-3 flex-shrink-0 h-5 w-5"></i>
+                            Usuários
+</a>
+                        <a href="#" class="flex items-center px-2 py-2 text-sm font-medium rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white group">
+                            <i data-feather="settings" class="mr-3 flex-shrink-0 h-5 w-5"></i>
+                            Configurações
+</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main content -->
+        <div class="flex-1 overflow-auto">
+            <div class="lg:pl-64 flex flex-col">
+                <!-- Top navigation -->
+                <div class="sticky top-0 z-10 flex-shrink-0 flex h-16 bg-white dark:bg-gray-800 shadow">
+                    <button @click="mobileMenuOpen = true" type="button" class="border-r border-gray-200 dark:border-gray-700 px-4 text-gray-500 dark:text-gray-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-undefined-500 lg:hidden">
+                        <span class="sr-only">Open sidebar</span>
+                        <i data-feather="menu"></i>
+                    </button>
+                    <div class="flex-1 px-4 flex justify-between">
+                        <div class="flex-1 flex">
+                            <form class="w-full flex lg:ml-0" action="#" method="GET">
+                                <label for="search-field" class="sr-only">Search</label>
+                                <div class="relative w-full text-gray-400 focus-within:text-gray-600 dark:focus-within:text-gray-200">
+                                    <div class="absolute inset-y-0 left-0 flex items-center pointer-events-none">
+                                        <i data-feather="search"></i>
+                                    </div>
+                                <input id="search-field" class="block w-full h-full pl-8 pr-3 py-2 border-transparent bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:placeholder-gray-400 dark:focus:placeholder-gray-300 focus:ring-0 focus:border-transparent sm:text-sm" placeholder="Buscar produtos, códigos..." type="search" name="search">
+</div>
+                            </form>
+                        </div>
+                        <div class="ml-4 flex items-center lg:ml-6">
+                            <button @click="darkMode = !darkMode" type="button" class="p-1 rounded-full text-gray-400 hover:text-gray-500 dark:hover:text-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-undefined-500">
+                                <span class="sr-only">Toggle dark mode</span>
+                                <i data-feather="moon" x-show="!darkMode"></i>
+                                <i data-feather="sun" x-show="darkMode"></i>
+                            </button>
+                            <button type="button" class="ml-3 p-1 rounded-full bg-white dark:bg-gray-700 text-gray-400 hover:text-gray-500 dark:hover:text-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-undefined-500">
+                                <span class="sr-only">View notifications</span>
+                                <i data-feather="bell"></i>
+                            </button>
+                            <div class="ml-3 relative">
+                                <div>
+                                    <button type="button" class="max-w-xs bg-white dark:bg-gray-700 rounded-full flex items-center text-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-undefined-500" id="user-menu-button" aria-expanded="false" aria-haspopup="true">
+                                        <span class="sr-only">Open user menu</span>
+                                <img class="h-8 w-8 rounded-full" src="http://static.photos/people/200x200/42" alt="" style="object-fit: cover;">
+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <main class="flex-1">
+                    <div class="py-6">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <h1 class="text-2xl font-semibold text-gray-900 dark:text-white"><strong>Nutritiva</strong></h1>
+                            <!-- Featured Products -->
+                            <div class="mt-8">
+                                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Produtos em Destaque</h2>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                                    <!-- Product Card 1 -->
+                                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                        <div class="h-48 bg-cover bg-center" style="background-image: url('http://static.photos/food/640x360/1')"></div>
+                                        <div class="p-4">
+                                            <h3 class="font-semibold text-lg text-gray-900 dark:text-white">Cúrcuma Orgânica</h3>
+                                            <p class="text-gray-600 dark:text-gray-300 mt-1">Pote 100g</p>
+                                            <div class="mt-3 flex justify-between items-center">
+                                                <span class="font-bold text-gray-900 dark:text-white">R$ 24,90</span>
+                                                <button class="bg-undefined-600 hover:bg-undefined-700 text-white px-3 py-1 rounded-md">
+                                                    <i data-feather="shopping-cart" class="w-4 h-4"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Product Card 2 -->
+                                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                        <div class="h-48 bg-cover bg-center" style="background-image: url('http://static.photos/food/640x360/2')"></div>
+                                        <div class="p-4">
+                                            <h3 class="font-semibold text-lg text-gray-900 dark:text-white">Mel Silvestre</h3>
+                                            <p class="text-gray-600 dark:text-gray-300 mt-1">Frasco 250ml</p>
+                                            <div class="mt-3 flex justify-between items-center">
+                                                <span class="font-bold text-gray-900 dark:text-white">R$ 32,50</span>
+                                                <button class="bg-undefined-600 hover:bg-undefined-700 text-white px-3 py-1 rounded-md">
+                                                    <i data-feather="shopping-cart" class="w-4 h-4"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Product Card 3 -->
+                                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                        <div class="h-48 bg-cover bg-center" style="background-image: url('http://static.photos/food/640x360/3')"></div>
+                                        <div class="p-4">
+                                            <h3 class="font-semibold text-lg text-gray-900 dark:text-white">Chá de Hibisco</h3>
+                                            <p class="text-gray-600 dark:text-gray-300 mt-1">Pacote 100g</p>
+                                            <div class="mt-3 flex justify-between items-center">
+                                                <span class="font-bold text-gray-900 dark:text-white">R$ 18,90</span>
+                                                <button class="bg-undefined-600 hover:bg-undefined-700 text-white px-3 py-1 rounded-md">
+                                                    <i data-feather="shopping-cart" class="w-4 h-4"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Product Card 4 -->
+                                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                                        <div class="h-48 bg-cover bg-center" style="background-image: url('http://static.photos/food/640x360/4')"></div>
+                                        <div class="p-4">
+                                            <h3 class="font-semibold text-lg text-gray-900 dark:text-white">Óleo de Coco</h3>
+                                            <p class="text-gray-600 dark:text-gray-300 mt-1">Frasco 200ml</p>
+                                            <div class="mt-3 flex justify-between items-center">
+                                                <span class="font-bold text-gray-900 dark:text-white">R$ 29,90</span>
+                                                <button class="bg-undefined-600 hover:bg-undefined-700 text-white px-3 py-1 rounded-md">
+                                                    <i data-feather="shopping-cart" class="w-4 h-4"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Categories Section -->
+                            <div class="mt-12">
+                                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Nossas Categorias</h2>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div class="flex justify-center">
+                                        <a href="#" class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center">
+                                            <i data-feather="coffee" class="w-10 h-10 text-undefined-600"></i>
+                                            <span class="mt-2 font-medium text-gray-900 dark:text-white">Chás e Infusões</span>
+                                        </a>
+                                    </div>
+                                    <div class="flex justify-center">
+                                        <a href="#" class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center">
+                                            <i data-feather="droplet" class="w-10 h-10 text-undefined-600"></i>
+                                            <span class="mt-2 font-medium text-gray-900 dark:text-white text-center">Óleos Vegetais e Essenciais</span>
+                                        </a>
+                                    </div>
+                                    <div class="flex justify-center">
+                                        <a href="#" class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center">
+                                            <i data-feather="shopping-bag" class="w-10 h-10 text-undefined-600"></i>
+                                            <span class="mt-2 font-medium text-gray-900 dark:text-white">Produtos a Granel</span>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                                    <div class="flex justify-center">
+                                        <a href="#" class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center">
+                                            <i data-feather="box" class="w-10 h-10 text-undefined-600"></i>
+                                            <span class="mt-2 font-medium text-gray-900 dark:text-white">Grãos e Sementes</span>
+                                        </a>
+                                    </div>
+                                    <div class="flex justify-center">
+                                        <a href="#" class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center">
+                                            <i data-feather="heart" class="w-10 h-10 text-undefined-600"></i>
+                                            <span class="mt-2 font-medium text-gray-900 dark:text-white">Suplementos</span>
+                                        </a>
+                                    </div>
+                                    <div class="flex justify-center">
+                                        <a href="#" class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col items-center">
+                                            <i data-feather="package" class="w-10 h-10 text-undefined-600"></i>
+                                            <span class="mt-2 font-medium text-gray-900 dark:text-white">Encapsulados</span>
+                                        </a>
+                                    </div>
+                                </div>
+</div>
+</div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
